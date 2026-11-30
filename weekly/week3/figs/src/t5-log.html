@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#diagram{width:1000px;height:auto;padding:22px 28px;background:#22272b;}
+table{border-collapse:collapse;font-family:var(--mono);font-size:27px;color:#e9ecef}
+td{padding:4px 22px 4px 0;white-space:nowrap}
+tr.ok td:last-child{color:#7dd3a0;font-weight:600} tr.bad td:last-child{color:#ff9b8f}
+.cap{font-family:var(--font);color:#adb5bd;font-size:24px;margin:0 0 10px}
+</style></head><body><div id="diagram"><p class="cap">전문가 PC 기록 (status.log 일부, 11/30 1회차)</p><table><tr class=""><td>10:32:16.9</td><td>field가 서버에 다시 들어옴. 기존 연결 유지</td></tr><tr class="bad"><td>10:32:22.2</td><td>connectionState = disconnected</td></tr><tr class=""><td>10:32:25.2</td><td>ICE 재시작 1번째 시도</td></tr><tr class="ok"><td>10:32:25.6</td><td>복구됨: 3.4초 (ICE 재시작 1회)</td></tr><tr class="bad"><td>10:33:17.4</td><td>connectionState = disconnected</td></tr><tr class="bad"><td>10:33:19.9</td><td>상대의 서버 연결이 끊김</td></tr><tr class="bad"><td>10:33:27.4</td><td>connectionState = failed</td></tr><tr class="ok"><td>10:33:37.0</td><td>복구됨: 19.5초 (저절로 회복)</td></tr><tr class=""><td>10:33:37.5</td><td>field가 서버에 다시 들어옴. 기존 연결 유지</td></tr></table></div></body></html>

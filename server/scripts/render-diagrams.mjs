@@ -6,8 +6,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SRC = path.join(ROOT, 'docs', 'diagrams', 'src');
-const OUT = path.join(ROOT, 'docs', 'diagrams');
+const SRC = process.env.SRC ? path.resolve(process.env.SRC) : path.join(ROOT, 'docs', 'diagrams', 'src');
+const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(ROOT, 'docs', 'diagrams');
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const only = process.argv.slice(2);

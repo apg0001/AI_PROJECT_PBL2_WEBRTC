@@ -142,6 +142,18 @@ try {
   await e.waitForFunction(() => document.getElementById('inbound').textContent.includes('fps'), { timeout: 8000 });
   check('전문가 화면에 받는 영상 품질 표시', true, await e.$eval('#inbound', (x) => x.textContent));
 
+  // 팀 통합 (C 파트 기능): 카메라 전환은 실패해도 이전 카메라로 계속 보낸다. 가짜 카메라는 1대뿐이라 실패 > 되살림 경로를 탄다
+  await f.click('#flip');
+  const flipOk = await f
+    .waitForFunction(() => window.pbl.session()?.pc.getSenders().some((s) => s.track?.kind === 'video' && s.track.readyState === 'live'), { timeout: 8000 })
+    .then(() => true, () => false);
+  const stillVideo = await e.waitForFunction(() => document.getElementById('vMain').videoWidth > 0, { timeout: 8000 }).then(() => true, () => false);
+  check('카메라 전환 (실패하면 이전 카메라 되살림), 영상 계속 전달', flipOk && stillVideo, await f.$eval('#mediaNote', (x) => x.textContent || '전환됨'));
+  await e.click('#speaker');
+  const muted = await e.evaluate(() => document.getElementById('remoteAudio').muted && document.getElementById('speaker').textContent === '상대 소리 켜기');
+  await e.click('#speaker');
+  check('상대 소리 끄기/켜기', muted && !(await e.evaluate(() => document.getElementById('remoteAudio').muted)));
+
   // #18 통신 품질: 1초마다 기록, 화면 표와 CSV
   await sleep(3000);
   const q = await e.evaluate(() => {

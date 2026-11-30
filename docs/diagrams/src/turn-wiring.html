@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TURN 연결 구조</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  #diagram { height: 580px; }
+  .ln-http { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .ln-turn { fill: none; stroke: var(--caution); stroke-width: 7; stroke-dasharray: 20 10; }
+  .ln-auth { fill: none; stroke: var(--steel); stroke-width: 3.5; stroke-dasharray: 0.1 9; stroke-linecap: round; }
+  .equip   { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .name { font-size: 30px; font-weight: 600; }
+  .lbl  { font-size: 26px; }
+  .lbs  { font-size: 24px; fill: var(--steel); }
+  .code { font-family: var(--mono); font-size: 24px; }
+  .num  { font-size: 28px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="diagram">
+<svg width="1600" height="580" viewBox="0 0 1600 580">
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+    <marker id="a-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--steel)"/></marker>
+  </defs>
+
+  <!-- 우리 서버 -->
+  <text x="20" y="36" class="lbs">우리 서버 (영상은 지나가지 않음)</text>
+  <rect x="20" y="52" width="280" height="150" rx="2" class="equip"/>
+  <text x="40" y="96" class="name">server/.env</text>
+  <text x="40" y="136" class="lbs">TURN 주소 4개</text>
+  <text x="40" y="172" class="lbs">아이디, 비밀번호</text>
+  <rect x="380" y="52" width="320" height="150" rx="2" class="equip"/>
+  <text x="400" y="96" class="name">aiohttp 서버</text>
+  <text x="400" y="136" class="code">ice.py</text>
+  <text x="400" y="176" class="code">GET /api/ice</text>
+  <path d="M300 127 H376" class="ln-http" marker-end="url(#a-ink)"/>
+
+  <!-- Metered -->
+  <text x="1040" y="36" class="lbs">외부 서비스 (Metered가 운영)</text>
+  <rect x="1040" y="52" width="540" height="150" rx="2" class="equip"/>
+  <text x="1060" y="96" class="name">Metered Open Relay TURN</text>
+  <text x="1060" y="136" class="lbs">UDP 80, TCP 80, UDP 443, TLS 443</text>
+  <text x="1060" y="172" class="lbs">매달 20 GB 무료, 카드 없음</text>
+
+  <!-- 브라우저 -->
+  <rect x="20" y="380" width="300" height="110" rx="2" class="equip"/>
+  <text x="40" y="426" class="name">현장 폰</text>
+  <text x="40" y="464" class="lbs">브라우저</text>
+  <rect x="1280" y="380" width="300" height="110" rx="2" class="equip"/>
+  <text x="1300" y="426" class="name">전문가 PC</text>
+  <text x="1300" y="464" class="lbs">브라우저 (같은 방법)</text>
+
+  <!-- 1 -->
+  <path d="M170 380 V290 H540 V206" class="ln-http" marker-end="url(#a-ink)"/>
+  <text x="190" y="342" class="num">1</text><text x="220" y="342" class="lbl">연결 전에 STUN, TURN 목록 받기</text>
+  <!-- 2 -->
+  <path d="M320 410 H900 V150 H1036" class="ln-auth" marker-end="url(#a-steel)"/>
+  <text x="350" y="396" class="num">2</text><text x="380" y="396" class="lbl">TURN에 직접 로그인해 중계 주소 받기</text>
+  <!-- 3 -->
+  <path d="M320 470 H1010 V206" class="ln-turn"/>
+  <path d="M1430 206 V380" class="ln-turn"/>
+  <text x="350" y="530" class="num">3</text><text x="380" y="530" class="lbl">직접 연결이 막히면 영상이 TURN을 거쳐 감 (끝에서 끝까지 암호화)</text>
+</svg>
+</div>
+</body>
+</html>

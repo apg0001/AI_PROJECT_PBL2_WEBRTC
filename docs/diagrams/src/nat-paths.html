@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>네트워크별 연결 경로</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  /* 발표 화면에서 읽히도록 글자를 크게 (16:9 슬라이드 폭 기준 13pt 이상) */
+  #diagram { height: 600px; }
+  .ln-p2p  { fill: none; stroke: var(--ok); stroke-width: 9; }
+  .ln-try  { fill: none; stroke: var(--stop); stroke-width: 4; stroke-dasharray: 12 8; }
+  .ln-turn { fill: none; stroke: var(--caution); stroke-width: 7; stroke-dasharray: 20 10; }
+  .equip   { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .nat     { fill: var(--paper); stroke: var(--steel); stroke-width: 2; }
+  .row     { stroke: var(--rule); stroke-width: 2; }
+  .name { font-size: 30px; font-weight: 600; }
+  .lbl  { font-size: 26px; }
+  .lbs  { font-size: 24px; fill: var(--steel); }
+  .ok   { font-size: 42px; font-weight: 600; fill: var(--ok); }
+  .no   { font-size: 42px; font-weight: 600; fill: var(--stop); }
+  .x    { stroke: var(--stop); stroke-width: 7; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<div id="diagram">
+<svg width="1600" height="600" viewBox="0 0 1600 600">
+  <defs>
+    <marker id="a-stop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--stop)"/></marker>
+  </defs>
+
+  <!-- 1행: 같은 Wi-Fi -->
+  <text x="20" y="62" class="name">T1 같은 Wi-Fi</text>
+  <text x="20" y="98" class="lbs">STUN만</text>
+  <rect x="330" y="40" width="110" height="64" rx="2" class="equip"/><text x="385" y="82" class="lbl" text-anchor="middle">폰</text>
+  <rect x="1250" y="40" width="110" height="64" rx="2" class="equip"/><text x="1305" y="82" class="lbl" text-anchor="middle">PC</text>
+  <path d="M440 72 H1250" class="ln-p2p"/>
+  <text x="845" y="56" class="lbl" text-anchor="middle">같은 공유기 안, 기기 주소(host)로 바로</text>
+  <text x="1580" y="88" class="ok" text-anchor="end">19/19</text>
+  <line x1="20" y1="140" x2="1580" y2="140" class="row"/>
+
+  <!-- 2행: STUN만 -->
+  <text x="20" y="200" class="name">T2-2, T2-2b</text>
+  <text x="20" y="236" class="lbs">KT LTE, 5G와 학교망</text>
+  <text x="20" y="268" class="lbs">STUN만</text>
+  <rect x="330" y="180" width="110" height="64" rx="2" class="equip"/><text x="385" y="222" class="lbl" text-anchor="middle">폰</text>
+  <rect x="470" y="170" width="250" height="84" rx="2" class="nat"/><text x="595" y="208" class="lbl" text-anchor="middle">통신사 NAT</text><text x="595" y="240" class="lbs" text-anchor="middle">포트를 바꿈</text>
+  <rect x="970" y="170" width="250" height="84" rx="2" class="nat"/><text x="1095" y="208" class="lbl" text-anchor="middle">학교 방화벽</text><text x="1095" y="240" class="lbs" text-anchor="middle">들어오는 UDP 막음</text>
+  <rect x="1250" y="180" width="110" height="64" rx="2" class="equip"/><text x="1305" y="222" class="lbl" text-anchor="middle">PC</text>
+  <path d="M440 212 H470 M1220 212 H1250" class="ln-try"/>
+  <path d="M720 196 H818" class="ln-try" marker-end="url(#a-stop)"/>
+  <path d="M970 230 H872" class="ln-try" marker-end="url(#a-stop)"/>
+  <line x1="828" y1="190" x2="862" y2="238" class="x"/><line x1="862" y1="190" x2="828" y2="238" class="x"/>
+  <text x="845" y="290" class="lbs" text-anchor="middle">서로 보낸 검사 패킷을 상대 쪽에서 버림</text>
+  <text x="1580" y="228" class="no" text-anchor="end">0/15</text>
+  <line x1="20" y1="318" x2="1580" y2="318" class="row"/>
+
+  <!-- 3행: TURN -->
+  <text x="20" y="378" class="name">T2-5</text>
+  <text x="20" y="414" class="lbs">같은 조건 + TURN</text>
+  <rect x="330" y="358" width="110" height="64" rx="2" class="equip"/><text x="385" y="400" class="lbl" text-anchor="middle">폰</text>
+  <rect x="470" y="348" width="250" height="84" rx="2" class="nat"/><text x="595" y="386" class="lbl" text-anchor="middle">통신사 NAT</text><text x="595" y="418" class="lbs" text-anchor="middle">나가는 건 됨</text>
+  <rect x="970" y="348" width="250" height="84" rx="2" class="nat"/><text x="1095" y="386" class="lbl" text-anchor="middle">학교 NAT</text><text x="1095" y="418" class="lbs" text-anchor="middle">나가는 건 됨</text>
+  <rect x="1250" y="358" width="110" height="64" rx="2" class="equip"/><text x="1305" y="400" class="lbl" text-anchor="middle">PC</text>
+  <rect x="740" y="480" width="210" height="96" rx="2" class="equip"/>
+  <text x="845" y="520" class="name" text-anchor="middle">TURN 서버</text>
+  <text x="845" y="556" class="lbs" text-anchor="middle">158.247.200.82</text>
+  <path d="M440 390 H470 M1220 390 H1250" class="ln-turn"/>
+  <path d="M720 390 H780 V480" class="ln-turn"/>
+  <path d="M970 390 H910 V480" class="ln-turn"/>
+  <text x="330" y="500" class="lbs">폰은 TURN의 중계 주소(relay)</text>
+  <text x="330" y="534" class="lbs">PC는 TURN으로 보냄(srflx)</text>
+  <text x="1580" y="406" class="ok" text-anchor="end">10/10</text>
+  <text x="1580" y="556" class="lbs" text-anchor="end">초록 = 직접, 빨강 = 실패, 노랑 = TURN 중계</text>
+</svg>
+</div>
+</body>
+</html>

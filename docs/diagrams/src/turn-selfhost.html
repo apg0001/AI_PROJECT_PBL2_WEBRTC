@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>TURN 서버를 어디에 띄울 수 있나</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  #diagram { height: 580px; }
+  .equip { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .wall  { fill: var(--paper); stroke: var(--steel); stroke-width: 2; }
+  .in-ok { fill: none; stroke: var(--ok); stroke-width: 5; }
+  .in-no { fill: none; stroke: var(--stop); stroke-width: 4; stroke-dasharray: 12 8; }
+  .row   { stroke: var(--rule); stroke-width: 2; }
+  .name { font-size: 30px; font-weight: 600; }
+  .lbl  { font-size: 26px; }
+  .lbs  { font-size: 24px; fill: var(--steel); }
+  .no   { font-size: 30px; font-weight: 600; fill: var(--stop); }
+  .mid  { font-size: 30px; font-weight: 600; fill: var(--ink); }
+  .ok   { font-size: 30px; font-weight: 600; fill: var(--ok); }
+</style>
+</head>
+<body>
+<div id="diagram">
+<svg width="1600" height="580" viewBox="0 0 1600 580">
+  <defs>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ok)"/></marker>
+    <marker id="a-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--stop)"/></marker>
+  </defs>
+  <text x="20" y="40" class="lbl">TURN은 폰과 PC가 <tspan font-weight="600">밖에서 접속해 오는</tspan> 서버라서, 들어오는 연결을 받을 수 있어야 한다</text>
+
+  <!-- 1 -->
+  <line x1="20" y1="68" x2="1580" y2="68" class="row"/>
+  <text x="20" y="116" class="name">학교 PC</text>
+  <text x="380" y="106" class="lbs">폰, PC</text>
+  <path d="M380 120 H508" class="in-no" marker-end="url(#a-no)"/>
+  <rect x="520" y="86" width="220" height="68" class="wall"/><text x="630" y="130" class="lbl" text-anchor="middle">학교 방화벽</text>
+  <text x="800" y="116" class="no">불가</text>
+  <text x="900" y="116" class="lbs">들어오는 UDP를 막는다 (T2-2 실측)</text>
+
+  <!-- 2 -->
+  <line x1="20" y1="180" x2="1580" y2="180" class="row"/>
+  <text x="20" y="228" class="name">집 라즈베리파이</text>
+  <text x="380" y="218" class="lbs">폰, PC</text>
+  <path d="M380 232 H508" class="in-ok" marker-end="url(#a-ok)"/>
+  <rect x="520" y="198" width="220" height="68" class="wall"/><text x="630" y="242" class="lbl" text-anchor="middle">집 공유기</text>
+  <text x="800" y="228" class="mid">어려움</text>
+  <text x="920" y="214" class="lbs">포트 포워딩, 바뀌는 공인 IP(DDNS),</text>
+  <text x="920" y="248" class="lbs">TLS 인증서, 집 업로드 속도</text>
+
+  <!-- 3 -->
+  <line x1="20" y1="292" x2="1580" y2="292" class="row"/>
+  <text x="20" y="340" class="name">클라우드 서버</text>
+  <text x="380" y="330" class="lbs">폰, PC</text>
+  <path d="M380 344 H508" class="in-ok" marker-end="url(#a-ok)"/>
+  <rect x="520" y="310" width="220" height="68" class="wall"/><text x="630" y="354" class="lbl" text-anchor="middle">포트를 직접 엶</text>
+  <text x="800" y="340" class="mid">비용</text>
+  <text x="920" y="326" class="lbs">카드 등록, 중계 트래픽 요금,</text>
+  <text x="920" y="360" class="lbs">설치, 보안, 감시를 직접</text>
+
+  <!-- 4 -->
+  <line x1="20" y1="404" x2="1580" y2="404" class="row"/>
+  <text x="20" y="452" class="name">호스팅 TURN</text>
+  <text x="380" y="442" class="lbs">폰, PC</text>
+  <path d="M380 456 H508" class="in-ok" marker-end="url(#a-ok)"/>
+  <rect x="520" y="422" width="220" height="68" class="equip"/><text x="630" y="466" class="lbl" text-anchor="middle">Metered</text>
+  <text x="800" y="452" class="ok">선택</text>
+  <text x="920" y="438" class="lbs">매달 20 GB 무료, 카드 없음</text>
+  <text x="920" y="472" class="lbs">대신 고정 비밀번호, 사용량 한도</text>
+  <line x1="20" y1="516" x2="1580" y2="516" class="row"/>
+  <text x="20" y="556" class="lbs">받아야 하는 것: UDP 3478, TLS 443, 중계용 포트 수천 개. 설명용 그림(학교망만 실측 근거)</text>
+</svg>
+</div>
+</body>
+</html>

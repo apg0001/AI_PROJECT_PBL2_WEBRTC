@@ -4,7 +4,7 @@
 import { SignalingClient } from './signaling.js';
 import { PeerSession, DEFAULT_ICE_SERVERS } from './peer.js';
 import { createUi } from './ui.js';
-import { PROFILES, mediaSupport, getCamera, getMic, getScreen, mediaErrorText } from './media.js';
+import { PROFILES, mediaSupport, getCamera, getMic, getScreen, mediaErrorText, flipCamera, zoomInfo, setZoom } from './media.js';
 import { DataLink } from './datachannel.js';
 import { StatsRecorder } from './stats.js';
 
@@ -59,6 +59,7 @@ export async function startApp({ role }) {
     mine[slot]?.stop();
     mine[slot] = track;
     ui.setLocal(slot, track, { facing });
+    if (slot === 'camera') ui.showZoom(zoomInfo(track));
     await session?.setTrack(slot, track, bitrate(slot));
     announce(slot);
     if (track) {
@@ -89,10 +90,20 @@ export async function startApp({ role }) {
   };
   ui.onCamera(() => (mine.camera ? setMine('camera', null) : tryGet('camera', cameraTrack)));
   ui.onFlip(async () => {
-    facing = facing === 'environment' ? 'user' : 'environment';
-    mine.camera?.stop(); // iOS는 카메라 두 개를 동시에 못 연다
-    await tryGet('camera', () => getCamera({ facingMode: facing, profile }));
+    const want = facing === 'environment' ? 'user' : 'environment';
+    try {
+      const r = await flipCamera({ prev: mine.camera, facingMode: want, profile });
+      facing = r.facing;
+      await setMine('camera', r.track);
+    } catch (err) {
+      // 전환 실패: 이전 카메라를 되살렸으면 그대로 이어서 보낸다
+      if (err.restored) await setMine('camera', err.restored);
+      else await setMine('camera', null);
+      ui.log('error', `카메라 전환: ${mediaErrorText(err)}`);
+      ui.setMediaNote(`카메라를 바꾸지 못했습니다${err.restored ? ' (이전 카메라로 계속 보냄)' : ''}. ${mediaErrorText(err)}`);
+    }
   });
+  ui.onZoom((v) => setZoom(mine.camera, v).catch((err) => ui.log('error', `확대·축소: ${err.message}`)));
   ui.onMic(() => (mine.audio ? setMine('audio', null) : tryGet('audio', getMic)));
   ui.onScreen(() => (mine.screen ? setMine('screen', null) : tryGet('screen', getScreen)));
   // 전문가가 현장 화질을 고른다 > 현장이 카메라를 다시 맞춘다

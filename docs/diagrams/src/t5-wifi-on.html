@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Wi-Fi 켤 때 복구 시간</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  #diagram { height: 430px; }
+  .axis { stroke: var(--rule); stroke-width: 2; }
+  .tick { font-size: 24px; fill: var(--steel); }
+  .down { fill: var(--stop); opacity: 0.85; }
+  .ev   { stroke: var(--ink); stroke-width: 3; }
+  .name { font-size: 30px; font-weight: 600; }
+  .lbl  { font-size: 26px; }
+  .lbs  { font-size: 24px; fill: var(--steel); }
+  .big  { font-size: 42px; font-weight: 600; }
+  .bad  { fill: var(--stop); }
+  .good { fill: var(--ok); }
+</style>
+</head>
+<body>
+<div id="diagram">
+<svg width="1600" height="430" viewBox="0 0 1600 430">
+  <!-- 축: 0~80초, x = 220 + 15*s -->
+  <text x="220" y="32" class="lbs">Wi-Fi를 켠 뒤 영상 연결이 끊긴 순간부터 (초)</text>
+  <line x1="220" y1="48" x2="1420" y2="48" class="axis"/>
+  <g class="tick">
+    <text x="220" y="78" text-anchor="middle">0</text><text x="370" y="78" text-anchor="middle">10</text>
+    <text x="520" y="78" text-anchor="middle">20</text><text x="670" y="78" text-anchor="middle">30</text>
+    <text x="820" y="78" text-anchor="middle">40</text><text x="970" y="78" text-anchor="middle">50</text>
+    <text x="1120" y="78" text-anchor="middle">60</text><text x="1270" y="78" text-anchor="middle">70</text>
+    <text x="1420" y="78" text-anchor="middle">80</text>
+  </g>
+
+  <text x="20" y="140" class="name">수정 전</text>
+  <text x="20" y="174" class="lbs">11/23</text>
+  <rect x="220" y="110" width="1110" height="56" class="down"/>
+  <line x1="1045" y1="96" x2="1045" y2="180" class="ev"/>
+  <text x="1045" y="214" class="lbl" text-anchor="middle">55초: PC가 기다리다 정리</text>
+  <text x="1350" y="152" class="big bad">74초</text>
+
+  <text x="20" y="290" class="name">수정 후</text>
+  <text x="20" y="324" class="lbs">11/30</text>
+  <rect x="220" y="260" width="293" height="56" class="down"/>
+  <line x1="258" y1="246" x2="258" y2="330" class="ev"/>
+  <text x="258" y="364" class="lbl">2.5초: 서버가 폰의 옛 연결 끊김을 앎</text>
+  <text x="533" y="302" class="big good">19.5초</text>
+  <text x="20" y="416" class="lbs">빨강 막대 = 영상이 끊긴 시간 (각 시험의 1회차, 전문가 PC 기록)</text>
+</svg>
+</div>
+</body>
+</html>

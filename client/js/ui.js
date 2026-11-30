@@ -66,7 +66,12 @@ export function createUi({ role, room }) {
         <button id="cam" aria-pressed="false">카메라 켜기</button>
         <button id="flip" disabled>전면 카메라로</button>
         <button id="mic" aria-pressed="false">마이크 켜기</button>
+        <button id="speaker" aria-pressed="false">상대 소리 끄기</button>
       </div>
+      <label class="select zoom" id="zoomBox" hidden>확대
+        <input type="range" id="zoom" min="1" max="1" step="0.1" value="1">
+        <output id="zoomVal">1.0배</output>
+      </label>
       <h2>받은 지시</h2>
       <ol class="instr" id="instr"><li class="empty muted">아직 없습니다</li></ol>
       ${chatBlock}
@@ -93,6 +98,7 @@ export function createUi({ role, room }) {
           <div class="actions">
             <button id="screen" aria-pressed="false">화면 공유</button>
             <button id="mic" aria-pressed="false">마이크 켜기</button>
+            <button id="speaker" aria-pressed="false">상대 소리 끄기</button>
             <label class="select">현장 화질
               <select id="profile">
                 <option value="B">저화질 480p 15fps</option>
@@ -217,6 +223,13 @@ export function createUi({ role, room }) {
 
   // ---- 영상 ----
   const remote = { audio: null, camera: null, screen: null };
+  // 상대 소리 끄기 (팀 통합: C 파트). 같은 방에서 시험할 때 하울링을 막는다
+  $('speaker').onclick = () => {
+    const a = $('remoteAudio');
+    a.muted = !a.muted;
+    pressed('speaker', a.muted, a.muted ? '상대 소리 켜기' : '상대 소리 끄기');
+    log('media', a.muted ? '상대 소리를 껐다' : '상대 소리를 켰다');
+  };
   const remoteOn = { camera: false, screen: false };
   const local = { camera: null, screen: null };
   const show = (video, track) => {
@@ -356,6 +369,21 @@ export function createUi({ role, room }) {
     resumeAudio() {
       const a = $('remoteAudio');
       if (a.srcObject && a.paused) a.play().catch(() => {});
+    },
+    // 카메라 확대·축소 (팀 통합: C 파트). 지원하지 않는 카메라면 숨긴다
+    showZoom(z) {
+      const box = $('zoomBox');
+      if (!box) return;
+      box.hidden = !z;
+      if (!z) return;
+      Object.assign($('zoom'), { min: z.min, max: z.max, step: z.step, value: z.value });
+      $('zoomVal').textContent = `${Number(z.value).toFixed(1)}배`;
+    },
+    onZoom(cb) {
+      const r = $('zoom');
+      if (!r) return;
+      r.oninput = () => ($('zoomVal').textContent = `${Number(r.value).toFixed(1)}배`);
+      r.onchange = () => cb(Number(r.value));
     },
     onCamera(cb) { $('cam') && ($('cam').onclick = cb); },
     onFlip(cb) { $('flip') && ($('flip').onclick = cb); },
