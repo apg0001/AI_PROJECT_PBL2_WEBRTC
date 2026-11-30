@@ -207,3 +207,7 @@ body.expert #vMain { cursor: crosshair; touch-action: none; }
 .send input:focus-visible { outline: 3px solid var(--caution); outline-offset: 1px; }
 #instrTable { margin-top: 8px; }
 .warn-text { color: var(--caution-ink); font-weight: 600; }
+
+/* 카메라 확대·축소 (팀 통합: C 파트) */
+.zoom { margin: 12px 0 0; }
+.zoom input[type="range"] { width: 180px; accent-color: var(--ink); }

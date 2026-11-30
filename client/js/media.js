@@ -30,6 +30,55 @@ export async function getCamera({ facingMode = 'environment', profile = 'B' } = 
   return stream.getVideoTracks()[0];
 }
 
+// 카메라 전환 (팀 통합: C 파트 MediaController의 방식을 가져옴)
+// - 폰은 카메라 두 개를 동시에 못 여는 경우가 있어 이전 카메라를 먼저 끈다
+// - facingMode를 '정확히'로 요청하고, 무시되면(같은 카메라가 다시 열리면) 다른 카메라를 장치 번호로 연다
+// - 전환에 실패하면 이전 카메라를 다시 열어 영상이 끊기지 않게 한다 (err.restored에 되살린 트랙)
+export async function flipCamera({ prev, facingMode, profile = 'B' }) {
+  const p = PROFILES[profile] ?? PROFILES.B;
+  const size = { width: { ideal: p.width }, height: { ideal: p.height }, frameRate: { ideal: p.frameRate } };
+  const open = async (video) => (await navigator.mediaDevices.getUserMedia({ video: { ...size, ...video }, audio: false })).getVideoTracks()[0];
+  const prevSettings = prev?.getSettings?.() ?? {};
+  const prevId = prevSettings.deviceId;
+  const prevFacing = prevSettings.facingMode;
+  const cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+  const other = cams.find((d) => d.deviceId && d.deviceId !== prevId);
+  prev?.stop();
+  try {
+    let track;
+    try {
+      track = await open({ facingMode: { exact: facingMode } });
+    } catch {
+      if (!other) throw new Error('다른 카메라를 찾지 못했습니다');
+      track = await open({ deviceId: { exact: other.deviceId } });
+    }
+    if (prevId && track.getSettings().deviceId === prevId && other) {
+      track.stop();
+      track = await open({ deviceId: { exact: other.deviceId } });
+    }
+    const f = track.getSettings().facingMode;
+    return { track, facing: f === 'user' || f === 'environment' ? f : facingMode };
+  } catch (err) {
+    try {
+      err.restored = await open(prevId ? { deviceId: { exact: prevId } } : { facingMode: { ideal: prevFacing ?? 'environment' } });
+    } catch {}
+    throw err;
+  }
+}
+
+// 카메라 확대·축소 (팀 통합: C 파트). 지원하는 기기(주로 Android Chrome)에서만 보인다. iOS Safari는 지원하지 않는다
+export function zoomInfo(track) {
+  const cap = track?.getCapabilities?.().zoom;
+  if (!cap || cap.max <= cap.min) return null;
+  return { min: cap.min, max: cap.max, step: cap.step || 0.1, value: track.getSettings().zoom ?? cap.min };
+}
+
+export async function setZoom(track, value) {
+  const z = zoomInfo(track);
+  if (!z) return;
+  await track.applyConstraints({ advanced: [{ zoom: Math.min(z.max, Math.max(z.min, value)) }] });
+}
+
 export async function getMic() {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true },
