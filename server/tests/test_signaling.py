@@ -45,6 +45,12 @@ class SignalingTest(AioHTTPTestCase):
     async def connect(self):
         return Client(await self.client.ws_connect('/ws'))
 
+    async def test_ping_pong(self):
+        """ping에는 pong으로 답한다. 입장 전에도 된다 (클라이언트가 연결이 살아 있는지 확인, #34)"""
+        c = await self.connect()
+        await c.send({'type': 'ping'})
+        self.assertEqual((await c.next())['type'], 'pong')
+
     async def test_join_order(self):
         """먼저 입장한 쪽은 빈 peers를 받고, 나중 입장 시 peer-joined를 받는다"""
         r = room()

@@ -38,7 +38,7 @@
 | | 내용 |
 |---|---|
 | 대안 | Socket.IO, HTTP long polling, Firebase 등 BaaS |
-| 선택 이유 | 상대 입장·Offer·ICE Candidate를 서버가 즉시 밀어줘야 한다. 표준 WebSocket이라 브라우저의 `WebSocket`과 바로 통하고, aiohttp에 들어 있어 따로 설치할 것이 없다. 연결 확인(30초 ping, pong이 없으면 끊음)도 aiohttp의 `heartbeat` 옵션으로 처리한다 |
+| 선택 이유 | 상대 입장·Offer·ICE Candidate를 서버가 즉시 밀어줘야 한다. 표준 WebSocket이라 브라우저의 `WebSocket`과 바로 통하고, aiohttp에 들어 있어 따로 설치할 것이 없다. 연결 확인(10초 ping, pong이 없으면 끊음)도 aiohttp의 `heartbeat` 옵션으로 처리한다 |
 | 단점 | 재연결·Room 브로드캐스트를 직접 구현해야 한다 (Socket.IO는 기본 제공). 프록시가 WebSocket을 막는 환경은 고려하지 않는다 |
 | 번복 이력 | 1주차에는 Node.js `ws` 라이브러리였다. TD-03 전환(#66)과 함께 aiohttp 내장 WebSocket으로 바꿨다. 메시지 형식은 그대로다 |
 

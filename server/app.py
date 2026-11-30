@@ -109,7 +109,7 @@ def make_static(mounts):
     return serve
 
 
-def create_app(mounts=MOUNTS, log=log, heartbeat=30.0, ice=None):
+def create_app(mounts=MOUNTS, log=log, heartbeat=10.0, ice=None):
     app = web.Application()
     app.router.add_get('/healthz', healthz)
     app.router.add_get('/api/info', info)

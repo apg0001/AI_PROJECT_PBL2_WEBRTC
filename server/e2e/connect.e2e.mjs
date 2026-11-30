@@ -289,6 +289,19 @@ try {
   const ok1 = (await waitExact(f, '연결됨')) && (await waitExact(e, '연결됨'));
   check('현장 서버 연결만 끊김 > 영상 유지, 자동 재입장', back.every(Boolean) && ok1 && kept.every((c) => c.state === 'connected') && JSON.stringify(await pcIds()) === JSON.stringify(idsBefore), JSON.stringify(kept));
 
+  // 소리 없이 죽은 서버 연결 (T5 실기기: 폰이 Wi-Fi를 켜면 5G 쪽 소켓이 close 없이 죽는다).
+  // 현장 소켓이 보내는 것을 모두 버리게 만들면 ping에 답이 없으므로, 4초 뒤 그 소켓을 버리고 새로 붙어야 한다
+  const keep2 = await Promise.all([f, e].map((p) => countLog(p, '기존 연결 유지')));
+  const t0 = Date.now();
+  await f.evaluate(() => {
+    window.pbl.signaling.ws.send = () => {};
+    window.pbl.signaling.check('자동 시험');
+  });
+  const staleSeen = await waitMoreLog(f, '응답 없음', 0, 8000);
+  const back2 = await Promise.all([f, e].map((p, i) => waitMoreLog(p, '기존 연결 유지', keep2[i], 10000)));
+  const ok3 = (await waitExact(f, '연결됨')) && (await waitExact(e, '연결됨'));
+  check('죽은 서버 연결 감지(ping 무응답) > 새로 붙어 재입장, 영상 유지', staleSeen && back2.every(Boolean) && ok3 && JSON.stringify(await pcIds()) === JSON.stringify(idsBefore), `감지~재입장 ${Date.now() - t0} ms`);
+
   // T5-4 서버 재시작: 시그널링 서버가 꺼졌다 켜져도 P2P 연결은 그대로이고, 양쪽이 같은 탭 번호로 다시 입장한다
   server.kill();
   await new Promise((r) => server.once('exit', r));
