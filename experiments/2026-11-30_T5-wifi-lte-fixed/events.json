@@ -1,0 +1,2045 @@
+{
+  "role": "expert",
+  "room": "w3t5b",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "startedAt": "2026-11-30T01:24:40.712Z",
+  "events": [
+    {
+      "t": 0.035,
+      "category": "ice",
+      "text": "ICE 서버: stun+turn(static)"
+    },
+    {
+      "t": 0.036,
+      "category": "status",
+      "text": "서버에 접속하는 중…"
+    },
+    {
+      "t": 0.044,
+      "category": "signaling",
+      "text": "보냄 join"
+    },
+    {
+      "t": 0.045,
+      "category": "signaling",
+      "text": "받음 joined (내 번호 197bfa62, 먼저 있던 사람 1명)"
+    },
+    {
+      "t": 0.045,
+      "category": "status",
+      "text": "연결하는 중…"
+    },
+    {
+      "t": 0.274,
+      "category": "signaling",
+      "text": "받음 offer (offer, 9823바이트)"
+    },
+    {
+      "t": 0.379,
+      "category": "signaling",
+      "text": "받음 ice (893993f4-2006-44c4-bc4b-68159351e7bf.local 63349 typ host)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 host udp 893993f4-2006-44c4-bc4b-68159351e7bf.local:63349"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (5b3eacbb-8b5d-4e42-a50d-e012618a19c0.local 64737 typ host)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 host udp 5b3eacbb-8b5d-4e42-a50d-e012618a19c0.local:64737"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (5edebed3-4c34-4e88-92b6-a8aa86a24459.local 51230 typ host)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 host udp 5edebed3-4c34-4e88-92b6-a8aa86a24459.local:51230"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (a0b372ce-688c-4690-8f45-d62c2a06bde9.local 49346 typ host)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 host udp a0b372ce-688c-4690-8f45-d62c2a06bde9.local:49346"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 24157 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:24157"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 48919 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:48919"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 23201 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:23201"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 23926 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:23926"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (210.94.220.228 63349 typ srflx)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 srflx udp 210.94.220.228:63349"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 49091 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:49091"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 38086 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:38086"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 38209 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:38209"
+    },
+    {
+      "t": 0.38,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 49000 typ relay)"
+    },
+    {
+      "t": 0.38,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:49000"
+    },
+    {
+      "t": 0.384,
+      "category": "state",
+      "text": "signalingState = have-remote-offer"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 59904 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:59904"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 33746 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:33746"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 47231 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:47231"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 57722 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:57722"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 50153 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:50153"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 20568 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:20568"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 56906 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:56906"
+    },
+    {
+      "t": 0.385,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 31736 typ relay)"
+    },
+    {
+      "t": 0.385,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:31736"
+    },
+    {
+      "t": 0.392,
+      "category": "media",
+      "text": "상대 마이크 통로 열림"
+    },
+    {
+      "t": 0.392,
+      "category": "media",
+      "text": "상대 카메라 통로 열림"
+    },
+    {
+      "t": 0.392,
+      "category": "media",
+      "text": "상대 화면 공유 통로 열림"
+    },
+    {
+      "t": 0.47,
+      "category": "state",
+      "text": "signalingState = stable"
+    },
+    {
+      "t": 0.47,
+      "category": "signaling",
+      "text": "보냄 answer (answer, 7479바이트)"
+    },
+    {
+      "t": 0.47,
+      "category": "state",
+      "text": "iceGatheringState = gathering"
+    },
+    {
+      "t": 0.472,
+      "category": "state",
+      "text": "iceConnectionState = checking"
+    },
+    {
+      "t": 0.473,
+      "category": "ice",
+      "text": "내 쪽 host udp 28880125-96c6-4fb5-b709-da973b89c293.local:63192"
+    },
+    {
+      "t": 0.473,
+      "category": "signaling",
+      "text": "보냄 ice (28880125-96c6-4fb5-b709-da973b89c293.local 63192 typ host)"
+    },
+    {
+      "t": 0.473,
+      "category": "state",
+      "text": "connectionState = connecting"
+    },
+    {
+      "t": 0.473,
+      "category": "status",
+      "text": "연결 중…"
+    },
+    {
+      "t": 0.507,
+      "category": "ice",
+      "text": "내 쪽 srflx udp 210.94.172.67:63192"
+    },
+    {
+      "t": 0.507,
+      "category": "signaling",
+      "text": "보냄 ice (210.94.172.67 63192 typ srflx)"
+    },
+    {
+      "t": 0.536,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:49920"
+    },
+    {
+      "t": 0.536,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 49920 typ relay)"
+    },
+    {
+      "t": 0.536,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:57683"
+    },
+    {
+      "t": 0.536,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 57683 typ relay)"
+    },
+    {
+      "t": 0.545,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:30034"
+    },
+    {
+      "t": 0.545,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 30034 typ relay)"
+    },
+    {
+      "t": 0.545,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:26220"
+    },
+    {
+      "t": 0.545,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 26220 typ relay)"
+    },
+    {
+      "t": 0.547,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:28228"
+    },
+    {
+      "t": 0.547,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 28228 typ relay)"
+    },
+    {
+      "t": 0.549,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:50896"
+    },
+    {
+      "t": 0.549,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 50896 typ relay)"
+    },
+    {
+      "t": 0.594,
+      "category": "state",
+      "text": "iceGatheringState = complete"
+    },
+    {
+      "t": 0.594,
+      "category": "ice",
+      "text": "내 쪽 후보 찾기 끝"
+    },
+    {
+      "t": 0.594,
+      "category": "signaling",
+      "text": "보냄 ice (후보 찾기 끝)"
+    },
+    {
+      "t": 0.595,
+      "category": "state",
+      "text": "iceConnectionState = connected"
+    },
+    {
+      "t": 0.596,
+      "category": "signaling",
+      "text": "받음 ice (후보 찾기 끝)"
+    },
+    {
+      "t": 0.601,
+      "category": "state",
+      "text": "connectionState = connected"
+    },
+    {
+      "t": 0.601,
+      "category": "status",
+      "text": "연결됨"
+    },
+    {
+      "t": 0.702,
+      "category": "data",
+      "text": "데이터 통로 열림"
+    },
+    {
+      "t": 0.72,
+      "category": "media",
+      "text": "상대가 카메라를 껐다"
+    },
+    {
+      "t": 0.72,
+      "category": "media",
+      "text": "상대가 화면 공유를 껐다"
+    },
+    {
+      "t": 431.433,
+      "category": "signaling",
+      "text": "받음 peer-left"
+    },
+    {
+      "t": 431.436,
+      "category": "status",
+      "text": "상대가 나갔습니다. 다시 들어오기를 기다리는 중…"
+    },
+    {
+      "t": 432.56,
+      "category": "signaling",
+      "text": "받음 peer-joined"
+    },
+    {
+      "t": 432.56,
+      "category": "signaling",
+      "text": "field 입장. 먼저 있던 내가 연결 제안(offer)을 보낸다"
+    },
+    {
+      "t": 432.56,
+      "category": "status",
+      "text": "연결하는 중…"
+    },
+    {
+      "t": 432.565,
+      "category": "state",
+      "text": "signalingState = have-local-offer"
+    },
+    {
+      "t": 432.566,
+      "category": "signaling",
+      "text": "보냄 offer (offer, 10551바이트)"
+    },
+    {
+      "t": 432.566,
+      "category": "state",
+      "text": "iceGatheringState = gathering"
+    },
+    {
+      "t": 432.566,
+      "category": "ice",
+      "text": "내 쪽 host udp 28880125-96c6-4fb5-b709-da973b89c293.local:56273"
+    },
+    {
+      "t": 432.567,
+      "category": "signaling",
+      "text": "보냄 ice (28880125-96c6-4fb5-b709-da973b89c293.local 56273 typ host)"
+    },
+    {
+      "t": 432.567,
+      "category": "ice",
+      "text": "내 쪽 host udp 28880125-96c6-4fb5-b709-da973b89c293.local:54335"
+    },
+    {
+      "t": 432.567,
+      "category": "signaling",
+      "text": "보냄 ice (28880125-96c6-4fb5-b709-da973b89c293.local 54335 typ host)"
+    },
+    {
+      "t": 432.567,
+      "category": "ice",
+      "text": "내 쪽 host udp 28880125-96c6-4fb5-b709-da973b89c293.local:51780"
+    },
+    {
+      "t": 432.567,
+      "category": "signaling",
+      "text": "보냄 ice (28880125-96c6-4fb5-b709-da973b89c293.local 51780 typ host)"
+    },
+    {
+      "t": 432.567,
+      "category": "ice",
+      "text": "내 쪽 host udp 28880125-96c6-4fb5-b709-da973b89c293.local:52470"
+    },
+    {
+      "t": 432.567,
+      "category": "signaling",
+      "text": "보냄 ice (28880125-96c6-4fb5-b709-da973b89c293.local 52470 typ host)"
+    },
+    {
+      "t": 432.599,
+      "category": "ice",
+      "text": "내 쪽 srflx udp 210.94.172.67:56273"
+    },
+    {
+      "t": 432.6,
+      "category": "signaling",
+      "text": "보냄 ice (210.94.172.67 56273 typ srflx)"
+    },
+    {
+      "t": 432.602,
+      "category": "ice",
+      "text": "내 쪽 srflx udp 210.94.172.67:54335"
+    },
+    {
+      "t": 432.602,
+      "category": "signaling",
+      "text": "보냄 ice (210.94.172.67 54335 typ srflx)"
+    },
+    {
+      "t": 432.603,
+      "category": "ice",
+      "text": "내 쪽 srflx udp 210.94.172.67:51780"
+    },
+    {
+      "t": 432.603,
+      "category": "signaling",
+      "text": "보냄 ice (210.94.172.67 51780 typ srflx)"
+    },
+    {
+      "t": 432.603,
+      "category": "ice",
+      "text": "내 쪽 srflx udp 210.94.172.67:52470"
+    },
+    {
+      "t": 432.603,
+      "category": "signaling",
+      "text": "보냄 ice (210.94.172.67 52470 typ srflx)"
+    },
+    {
+      "t": 432.629,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:26236"
+    },
+    {
+      "t": 432.629,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 26236 typ relay)"
+    },
+    {
+      "t": 432.629,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:49028"
+    },
+    {
+      "t": 432.629,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 49028 typ relay)"
+    },
+    {
+      "t": 432.629,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:36501"
+    },
+    {
+      "t": 432.629,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 36501 typ relay)"
+    },
+    {
+      "t": 432.63,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:59129"
+    },
+    {
+      "t": 432.63,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 59129 typ relay)"
+    },
+    {
+      "t": 432.63,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:56369"
+    },
+    {
+      "t": 432.63,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 56369 typ relay)"
+    },
+    {
+      "t": 432.63,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:53693"
+    },
+    {
+      "t": 432.63,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 53693 typ relay)"
+    },
+    {
+      "t": 432.63,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:32448"
+    },
+    {
+      "t": 432.63,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 32448 typ relay)"
+    },
+    {
+      "t": 432.63,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:42043"
+    },
+    {
+      "t": 432.63,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 42043 typ relay)"
+    },
+    {
+      "t": 432.635,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:47459"
+    },
+    {
+      "t": 432.635,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 47459 typ relay)"
+    },
+    {
+      "t": 432.64,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:51236"
+    },
+    {
+      "t": 432.64,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 51236 typ relay)"
+    },
+    {
+      "t": 432.64,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:29400"
+    },
+    {
+      "t": 432.64,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 29400 typ relay)"
+    },
+    {
+      "t": 432.641,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:56430"
+    },
+    {
+      "t": 432.641,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 56430 typ relay)"
+    },
+    {
+      "t": 432.641,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:41098"
+    },
+    {
+      "t": 432.641,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 41098 typ relay)"
+    },
+    {
+      "t": 432.641,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:27673"
+    },
+    {
+      "t": 432.641,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 27673 typ relay)"
+    },
+    {
+      "t": 432.641,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:40938"
+    },
+    {
+      "t": 432.641,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 40938 typ relay)"
+    },
+    {
+      "t": 432.641,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:47024"
+    },
+    {
+      "t": 432.641,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 47024 typ relay)"
+    },
+    {
+      "t": 432.642,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:40346"
+    },
+    {
+      "t": 432.642,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 40346 typ relay)"
+    },
+    {
+      "t": 432.642,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:22819"
+    },
+    {
+      "t": 432.642,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 22819 typ relay)"
+    },
+    {
+      "t": 432.643,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:59828"
+    },
+    {
+      "t": 432.643,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 59828 typ relay)"
+    },
+    {
+      "t": 432.644,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:22044"
+    },
+    {
+      "t": 432.644,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 22044 typ relay)"
+    },
+    {
+      "t": 432.644,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:53289"
+    },
+    {
+      "t": 432.644,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 53289 typ relay)"
+    },
+    {
+      "t": 432.644,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:25229"
+    },
+    {
+      "t": 432.644,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 25229 typ relay)"
+    },
+    {
+      "t": 432.645,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:22704"
+    },
+    {
+      "t": 432.645,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 22704 typ relay)"
+    },
+    {
+      "t": 432.645,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:47194"
+    },
+    {
+      "t": 432.645,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 47194 typ relay)"
+    },
+    {
+      "t": 432.79,
+      "category": "signaling",
+      "text": "받음 answer (answer, 8224바이트)"
+    },
+    {
+      "t": 432.792,
+      "category": "state",
+      "text": "signalingState = stable"
+    },
+    {
+      "t": 432.793,
+      "category": "media",
+      "text": "상대 마이크 통로 열림"
+    },
+    {
+      "t": 432.793,
+      "category": "media",
+      "text": "상대 카메라 통로 열림"
+    },
+    {
+      "t": 432.793,
+      "category": "media",
+      "text": "상대 화면 공유 통로 열림"
+    },
+    {
+      "t": 432.795,
+      "category": "signaling",
+      "text": "받음 ice (736b79e9-06f8-4741-95a9-f34bc522b08e.local 56180 typ host)"
+    },
+    {
+      "t": 432.795,
+      "category": "ice",
+      "text": "상대 쪽 host udp 736b79e9-06f8-4741-95a9-f34bc522b08e.local:56180"
+    },
+    {
+      "t": 432.945,
+      "category": "signaling",
+      "text": "받음 ice (210.94.220.228 56180 typ srflx)"
+    },
+    {
+      "t": 432.945,
+      "category": "ice",
+      "text": "상대 쪽 srflx udp 210.94.220.228:56180"
+    },
+    {
+      "t": 432.947,
+      "category": "state",
+      "text": "iceConnectionState = checking"
+    },
+    {
+      "t": 432.947,
+      "category": "state",
+      "text": "connectionState = connecting"
+    },
+    {
+      "t": 432.947,
+      "category": "status",
+      "text": "연결 중…"
+    },
+    {
+      "t": 432.949,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 23573 typ relay)"
+    },
+    {
+      "t": 432.949,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:23573"
+    },
+    {
+      "t": 432.95,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 38243 typ relay)"
+    },
+    {
+      "t": 432.95,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:38243"
+    },
+    {
+      "t": 432.95,
+      "category": "state",
+      "text": "iceConnectionState = connected"
+    },
+    {
+      "t": 432.95,
+      "category": "state",
+      "text": "iceGatheringState = complete"
+    },
+    {
+      "t": 432.95,
+      "category": "ice",
+      "text": "내 쪽 후보 찾기 끝"
+    },
+    {
+      "t": 432.95,
+      "category": "signaling",
+      "text": "보냄 ice (후보 찾기 끝)"
+    },
+    {
+      "t": 432.957,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 56210 typ relay)"
+    },
+    {
+      "t": 432.957,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:56210"
+    },
+    {
+      "t": 432.966,
+      "category": "state",
+      "text": "connectionState = connected"
+    },
+    {
+      "t": 432.966,
+      "category": "status",
+      "text": "연결됨"
+    },
+    {
+      "t": 432.967,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 38555 typ relay)"
+    },
+    {
+      "t": 432.967,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:38555"
+    },
+    {
+      "t": 432.972,
+      "category": "data",
+      "text": "데이터 통로 열림"
+    },
+    {
+      "t": 432.976,
+      "category": "media",
+      "text": "상대가 카메라를 껐다"
+    },
+    {
+      "t": 432.977,
+      "category": "media",
+      "text": "상대가 화면 공유를 껐다"
+    },
+    {
+      "t": 432.993,
+      "category": "signaling",
+      "text": "받음 ice (후보 찾기 끝)"
+    },
+    {
+      "t": 456.198,
+      "category": "signaling",
+      "text": "받음 peer-joined"
+    },
+    {
+      "t": 456.198,
+      "category": "signaling",
+      "text": "field가 서버에 다시 들어옴. 기존 연결 유지"
+    },
+    {
+      "t": 456.198,
+      "category": "status",
+      "text": "연결됨"
+    },
+    {
+      "t": 461.514,
+      "category": "state",
+      "text": "iceConnectionState = disconnected"
+    },
+    {
+      "t": 461.514,
+      "category": "state",
+      "text": "connectionState = disconnected"
+    },
+    {
+      "t": 461.514,
+      "category": "state",
+      "text": "연결 끊김 감지 (disconnected). 복구를 시작한다"
+    },
+    {
+      "t": 461.514,
+      "category": "status",
+      "text": "연결이 불안정합니다. 복구를 기다리는 중…"
+    },
+    {
+      "t": 464.516,
+      "category": "status",
+      "text": "복구 중… (연결 재시작 1번째)"
+    },
+    {
+      "t": 464.516,
+      "category": "state",
+      "text": "ICE 재시작 1번째 시도"
+    },
+    {
+      "t": 464.523,
+      "category": "state",
+      "text": "signalingState = have-local-offer"
+    },
+    {
+      "t": 464.524,
+      "category": "signaling",
+      "text": "보냄 offer (offer, 10551바이트)"
+    },
+    {
+      "t": 464.524,
+      "category": "state",
+      "text": "iceGatheringState = gathering"
+    },
+    {
+      "t": 464.526,
+      "category": "ice",
+      "text": "내 쪽 host udp 28880125-96c6-4fb5-b709-da973b89c293.local:54257"
+    },
+    {
+      "t": 464.526,
+      "category": "signaling",
+      "text": "보냄 ice (28880125-96c6-4fb5-b709-da973b89c293.local 54257 typ host)"
+    },
+    {
+      "t": 464.557,
+      "category": "ice",
+      "text": "내 쪽 srflx udp 210.94.172.67:54257"
+    },
+    {
+      "t": 464.557,
+      "category": "signaling",
+      "text": "보냄 ice (210.94.172.67 54257 typ srflx)"
+    },
+    {
+      "t": 464.584,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:29343"
+    },
+    {
+      "t": 464.584,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 29343 typ relay)"
+    },
+    {
+      "t": 464.585,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:48056"
+    },
+    {
+      "t": 464.585,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 48056 typ relay)"
+    },
+    {
+      "t": 464.587,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:49904"
+    },
+    {
+      "t": 464.587,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 49904 typ relay)"
+    },
+    {
+      "t": 464.588,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:24096"
+    },
+    {
+      "t": 464.588,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 24096 typ relay)"
+    },
+    {
+      "t": 464.589,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:23526"
+    },
+    {
+      "t": 464.589,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 23526 typ relay)"
+    },
+    {
+      "t": 464.59,
+      "category": "ice",
+      "text": "내 쪽 relay udp 158.247.247.137:46058"
+    },
+    {
+      "t": 464.59,
+      "category": "signaling",
+      "text": "보냄 ice (158.247.247.137 46058 typ relay)"
+    },
+    {
+      "t": 464.669,
+      "category": "signaling",
+      "text": "받음 answer (answer, 8224바이트)"
+    },
+    {
+      "t": 464.672,
+      "category": "state",
+      "text": "signalingState = stable"
+    },
+    {
+      "t": 464.675,
+      "category": "signaling",
+      "text": "받음 ice (17a859eb-411a-45d8-9327-86b2df4a5b4d.local 58565 typ host)"
+    },
+    {
+      "t": 464.675,
+      "category": "ice",
+      "text": "상대 쪽 host udp 17a859eb-411a-45d8-9327-86b2df4a5b4d.local:58565"
+    },
+    {
+      "t": 464.676,
+      "category": "signaling",
+      "text": "받음 ice (5121bc89-3f45-4b2d-aa0b-d3190a8dafc3.local 57421 typ host)"
+    },
+    {
+      "t": 464.676,
+      "category": "ice",
+      "text": "상대 쪽 host udp 5121bc89-3f45-4b2d-aa0b-d3190a8dafc3.local:57421"
+    },
+    {
+      "t": 464.749,
+      "category": "signaling",
+      "text": "받음 ice (2001:e60:a30a:37e7:c5f5:5ae6:4a9f:4109 58565 typ srflx)"
+    },
+    {
+      "t": 464.749,
+      "category": "ice",
+      "text": "상대 쪽 srflx udp 2001:e60:a30a:37e7:c5f5:5ae6:4a9f:4109:58565"
+    },
+    {
+      "t": 464.769,
+      "category": "signaling",
+      "text": "받음 ice (118.235.90.134 57421 typ srflx)"
+    },
+    {
+      "t": 464.769,
+      "category": "ice",
+      "text": "상대 쪽 srflx udp 118.235.90.134:57421"
+    },
+    {
+      "t": 464.839,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 59861 typ relay)"
+    },
+    {
+      "t": 464.84,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:59861"
+    },
+    {
+      "t": 464.843,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 42227 typ relay)"
+    },
+    {
+      "t": 464.843,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:42227"
+    },
+    {
+      "t": 464.854,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 52347 typ relay)"
+    },
+    {
+      "t": 464.854,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:52347"
+    },
+    {
+      "t": 464.869,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 34048 typ relay)"
+    },
+    {
+      "t": 464.87,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:34048"
+    },
+    {
+      "t": 464.923,
+      "category": "state",
+      "text": "iceConnectionState = connected"
+    },
+    {
+      "t": 464.923,
+      "category": "state",
+      "text": "connectionState = connected"
+    },
+    {
+      "t": 464.924,
+      "category": "state",
+      "text": "복구됨: 3.4초 (ICE 재시작 1회)"
+    },
+    {
+      "t": 464.924,
+      "category": "status",
+      "text": "연결됨"
+    },
+    {
+      "t": 464.924,
+      "category": "state",
+      "text": "iceGatheringState = complete"
+    },
+    {
+      "t": 464.924,
+      "category": "ice",
+      "text": "내 쪽 후보 찾기 끝"
+    },
+    {
+      "t": 464.924,
+      "category": "signaling",
+      "text": "보냄 ice (후보 찾기 끝)"
+    },
+    {
+      "t": 464.925,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 36810 typ relay)"
+    },
+    {
+      "t": 464.925,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:36810"
+    },
+    {
+      "t": 464.927,
+      "category": "signaling",
+      "text": "받음 ice (158.247.247.137 50138 typ relay)"
+    },
+    {
+      "t": 464.927,
+      "category": "ice",
+      "text": "상대 쪽 relay udp 158.247.247.137:50138"
+    },
+    {
+      "t": 464.994,
+      "category": "signaling",
+      "text": "받음 ice (후보 찾기 끝)"
+    },
+    {
+      "t": 516.749,
+      "category": "state",
+      "text": "iceConnectionState = disconnected"
+    },
+    {
+      "t": 516.749,
+      "category": "state",
+      "text": "connectionState = disconnected"
+    },
+    {
+      "t": 516.749,
+      "category": "state",
+      "text": "연결 끊김 감지 (disconnected). 복구를 시작한다"
+    },
+    {
+      "t": 516.749,
+      "category": "status",
+      "text": "연결이 불안정합니다. 복구를 기다리는 중…"
+    },
+    {
+      "t": 519.234,
+      "category": "signaling",
+      "text": "받음 peer-left"
+    },
+    {
+      "t": 519.234,
+      "category": "signaling",
+      "text": "상대의 서버 연결이 끊김. 영상 연결은 두고 돌아오기를 기다린다 (60초)"
+    },
+    {
+      "t": 519.751,
+      "category": "status",
+      "text": "복구 중… (상대가 서버에 다시 들어오기를 기다림)"
+    },
+    {
+      "t": 526.749,
+      "category": "state",
+      "text": "connectionState = failed"
+    },
+    {
+      "t": 526.749,
+      "category": "status",
+      "text": "연결이 불안정합니다. 복구를 기다리는 중…"
+    },
+    {
+      "t": 526.754,
+      "category": "status",
+      "text": "복구 중… (상대가 서버에 다시 들어오기를 기다림)"
+    },
+    {
+      "t": 536.221,
+      "category": "state",
+      "text": "connectionState = disconnected"
+    },
+    {
+      "t": 536.222,
+      "category": "status",
+      "text": "연결이 불안정합니다. 복구를 기다리는 중…"
+    },
+    {
+      "t": 536.291,
+      "category": "state",
+      "text": "iceConnectionState = connected"
+    },
+    {
+      "t": 536.291,
+      "category": "state",
+      "text": "connectionState = connected"
+    },
+    {
+      "t": 536.292,
+      "category": "state",
+      "text": "복구됨: 19.5초 (저절로 회복)"
+    },
+    {
+      "t": 536.292,
+      "category": "status",
+      "text": "연결됨"
+    },
+    {
+      "t": 536.843,
+      "category": "signaling",
+      "text": "받음 peer-joined"
+    },
+    {
+      "t": 536.843,
+      "category": "signaling",
+      "text": "field가 서버에 다시 들어옴. 기존 연결 유지"
+    },
+    {
+      "t": 536.843,
+      "category": "status",
+      "text": "연결됨"
+    },
+    {
+      "t": 645.533,
+      "category": "signaling",
+      "text": "받음 peer-joined"
+    },
+    {
+      "t": 645.533,
+      "category": "signaling",
+      "text": "field가 서버에 다시 들어옴. 기존 연결 유지"
+    },
+    {
+      "t": 645.533,
+      "category": "status",
+      "text": "연결됨"
+    }
+  ],
+  "states": [
+    {
+      "t": 0.384,
+      "kind": "signalingState",
+      "value": "have-remote-offer"
+    },
+    {
+      "t": 0.47,
+      "kind": "signalingState",
+      "value": "stable"
+    },
+    {
+      "t": 0.47,
+      "kind": "iceGatheringState",
+      "value": "gathering"
+    },
+    {
+      "t": 0.472,
+      "kind": "iceConnectionState",
+      "value": "checking"
+    },
+    {
+      "t": 0.473,
+      "kind": "connectionState",
+      "value": "connecting"
+    },
+    {
+      "t": 0.594,
+      "kind": "iceGatheringState",
+      "value": "complete"
+    },
+    {
+      "t": 0.595,
+      "kind": "iceConnectionState",
+      "value": "connected"
+    },
+    {
+      "t": 0.601,
+      "kind": "connectionState",
+      "value": "connected"
+    },
+    {
+      "t": 432.565,
+      "kind": "signalingState",
+      "value": "have-local-offer"
+    },
+    {
+      "t": 432.566,
+      "kind": "iceGatheringState",
+      "value": "gathering"
+    },
+    {
+      "t": 432.792,
+      "kind": "signalingState",
+      "value": "stable"
+    },
+    {
+      "t": 432.947,
+      "kind": "iceConnectionState",
+      "value": "checking"
+    },
+    {
+      "t": 432.947,
+      "kind": "connectionState",
+      "value": "connecting"
+    },
+    {
+      "t": 432.95,
+      "kind": "iceConnectionState",
+      "value": "connected"
+    },
+    {
+      "t": 432.95,
+      "kind": "iceGatheringState",
+      "value": "complete"
+    },
+    {
+      "t": 432.966,
+      "kind": "connectionState",
+      "value": "connected"
+    },
+    {
+      "t": 461.514,
+      "kind": "iceConnectionState",
+      "value": "disconnected"
+    },
+    {
+      "t": 461.514,
+      "kind": "connectionState",
+      "value": "disconnected"
+    },
+    {
+      "t": 464.523,
+      "kind": "signalingState",
+      "value": "have-local-offer"
+    },
+    {
+      "t": 464.524,
+      "kind": "iceGatheringState",
+      "value": "gathering"
+    },
+    {
+      "t": 464.672,
+      "kind": "signalingState",
+      "value": "stable"
+    },
+    {
+      "t": 464.923,
+      "kind": "iceConnectionState",
+      "value": "connected"
+    },
+    {
+      "t": 464.923,
+      "kind": "connectionState",
+      "value": "connected"
+    },
+    {
+      "t": 464.924,
+      "kind": "iceGatheringState",
+      "value": "complete"
+    },
+    {
+      "t": 516.749,
+      "kind": "iceConnectionState",
+      "value": "disconnected"
+    },
+    {
+      "t": 516.749,
+      "kind": "connectionState",
+      "value": "disconnected"
+    },
+    {
+      "t": 526.749,
+      "kind": "connectionState",
+      "value": "failed"
+    },
+    {
+      "t": 536.221,
+      "kind": "connectionState",
+      "value": "disconnected"
+    },
+    {
+      "t": 536.291,
+      "kind": "iceConnectionState",
+      "value": "connected"
+    },
+    {
+      "t": 536.291,
+      "kind": "connectionState",
+      "value": "connected"
+    }
+  ],
+  "candidates": [
+    {
+      "t": 432.566,
+      "dir": "local",
+      "type": "host",
+      "protocol": "udp",
+      "address": "28880125-96c6-4fb5-b709-da973b89c293.local",
+      "port": 56273,
+      "raw": "candidate:2960811099 1 udp 2113937151 28880125-96c6-4fb5-b709-da973b89c293.local 56273 typ host generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.567,
+      "dir": "local",
+      "type": "host",
+      "protocol": "udp",
+      "address": "28880125-96c6-4fb5-b709-da973b89c293.local",
+      "port": 54335,
+      "raw": "candidate:2960811099 1 udp 2113937151 28880125-96c6-4fb5-b709-da973b89c293.local 54335 typ host generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.567,
+      "dir": "local",
+      "type": "host",
+      "protocol": "udp",
+      "address": "28880125-96c6-4fb5-b709-da973b89c293.local",
+      "port": 51780,
+      "raw": "candidate:2960811099 1 udp 2113937151 28880125-96c6-4fb5-b709-da973b89c293.local 51780 typ host generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.567,
+      "dir": "local",
+      "type": "host",
+      "protocol": "udp",
+      "address": "28880125-96c6-4fb5-b709-da973b89c293.local",
+      "port": 52470,
+      "raw": "candidate:2960811099 1 udp 2113937151 28880125-96c6-4fb5-b709-da973b89c293.local 52470 typ host generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.599,
+      "dir": "local",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "210.94.172.67",
+      "port": 56273,
+      "raw": "candidate:121460021 1 udp 1677729535 210.94.172.67 56273 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.602,
+      "dir": "local",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "210.94.172.67",
+      "port": 54335,
+      "raw": "candidate:121460021 1 udp 1677729535 210.94.172.67 54335 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.603,
+      "dir": "local",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "210.94.172.67",
+      "port": 51780,
+      "raw": "candidate:121460021 1 udp 1677729535 210.94.172.67 51780 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.603,
+      "dir": "local",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "210.94.172.67",
+      "port": 52470,
+      "raw": "candidate:121460021 1 udp 1677729535 210.94.172.67 52470 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.629,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 26236,
+      "raw": "candidate:2532828829 1 udp 50340095 158.247.247.137 26236 typ relay raddr 210.94.172.67 rport 54335 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.629,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 49028,
+      "raw": "candidate:2532828829 1 udp 50340607 158.247.247.137 49028 typ relay raddr 210.94.172.67 rport 51780 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.629,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 36501,
+      "raw": "candidate:2532828829 1 udp 50340095 158.247.247.137 36501 typ relay raddr 210.94.172.67 rport 56273 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.63,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 59129,
+      "raw": "candidate:2532828829 1 udp 50340607 158.247.247.137 59129 typ relay raddr 210.94.172.67 rport 52470 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.63,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 56369,
+      "raw": "candidate:2532828829 1 udp 50340607 158.247.247.137 56369 typ relay raddr 210.94.172.67 rport 56273 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.63,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 53693,
+      "raw": "candidate:2532828829 1 udp 50340095 158.247.247.137 53693 typ relay raddr 210.94.172.67 rport 51780 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.63,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 32448,
+      "raw": "candidate:2532828829 1 udp 50340095 158.247.247.137 32448 typ relay raddr 210.94.172.67 rport 52470 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.63,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 42043,
+      "raw": "candidate:2532828829 1 udp 50340607 158.247.247.137 42043 typ relay raddr 210.94.172.67 rport 54335 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.635,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 47459,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 47459 typ relay raddr 210.94.172.67 rport 49961 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.64,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 51236,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 51236 typ relay raddr 210.94.172.67 rport 58100 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.64,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 29400,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 29400 typ relay raddr 210.94.172.67 rport 54591 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.641,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 56430,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 56430 typ relay raddr 210.94.172.67 rport 64688 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.641,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 41098,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 41098 typ relay raddr 210.94.172.67 rport 57680 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.641,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 27673,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 27673 typ relay raddr 210.94.172.67 rport 54797 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.641,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 40938,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 40938 typ relay raddr 210.94.172.67 rport 56879 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.641,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 47024,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 47024 typ relay raddr 210.94.172.67 rport 58961 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.642,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 40346,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 40346 typ relay raddr 210.94.172.67 rport 58992 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.642,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 22819,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 22819 typ relay raddr 210.94.172.67 rport 57904 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.643,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 59828,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 59828 typ relay raddr 210.94.172.67 rport 55926 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.644,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 22044,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 22044 typ relay raddr 210.94.172.67 rport 49367 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.644,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 53289,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 53289 typ relay raddr 210.94.172.67 rport 50226 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.644,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 25229,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 25229 typ relay raddr 210.94.172.67 rport 51147 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.645,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 22704,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 22704 typ relay raddr 210.94.172.67 rport 54216 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.645,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 47194,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 47194 typ relay raddr 210.94.172.67 rport 55293 generation 0 ufrag dGlF network-cost 999"
+    },
+    {
+      "t": 432.795,
+      "dir": "remote",
+      "type": "host",
+      "protocol": "udp",
+      "address": "736b79e9-06f8-4741-95a9-f34bc522b08e.local",
+      "port": 56180,
+      "raw": "candidate:3781414338 1 udp 2113937151 736b79e9-06f8-4741-95a9-f34bc522b08e.local 56180 typ host generation 0 ufrag Jay8 network-cost 999"
+    },
+    {
+      "t": 432.945,
+      "dir": "remote",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "210.94.220.228",
+      "port": 56180,
+      "raw": "candidate:406913902 1 udp 1677729535 210.94.220.228 56180 typ srflx raddr 0.0.0.0 rport 0 generation 0 ufrag Jay8 network-cost 999"
+    },
+    {
+      "t": 432.949,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 23573,
+      "raw": "candidate:3682741872 1 udp 50340607 158.247.247.137 23573 typ relay raddr 210.94.220.228 rport 56180 generation 0 ufrag Jay8 network-cost 999"
+    },
+    {
+      "t": 432.95,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 38243,
+      "raw": "candidate:3682741872 1 udp 50340095 158.247.247.137 38243 typ relay raddr 210.94.220.228 rport 56180 generation 0 ufrag Jay8 network-cost 999"
+    },
+    {
+      "t": 432.957,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 56210,
+      "raw": "candidate:2773339368 1 udp 16785919 158.247.247.137 56210 typ relay raddr 210.94.220.228 rport 53209 generation 0 ufrag Jay8 network-cost 999"
+    },
+    {
+      "t": 432.967,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 38555,
+      "raw": "candidate:1190202892 1 udp 8191 158.247.247.137 38555 typ relay raddr 210.94.220.228 rport 53210 generation 0 ufrag Jay8 network-cost 999"
+    },
+    {
+      "t": 464.526,
+      "dir": "local",
+      "type": "host",
+      "protocol": "udp",
+      "address": "28880125-96c6-4fb5-b709-da973b89c293.local",
+      "port": 54257,
+      "raw": "candidate:2960811099 1 udp 2113937151 28880125-96c6-4fb5-b709-da973b89c293.local 54257 typ host generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.556,
+      "dir": "local",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "210.94.172.67",
+      "port": 54257,
+      "raw": "candidate:121460021 1 udp 1677729535 210.94.172.67 54257 typ srflx raddr 0.0.0.0 rport 0 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.584,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 29343,
+      "raw": "candidate:2532828829 1 udp 50340095 158.247.247.137 29343 typ relay raddr 210.94.172.67 rport 54257 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.585,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 48056,
+      "raw": "candidate:2532828829 1 udp 50340607 158.247.247.137 48056 typ relay raddr 210.94.172.67 rport 54257 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.587,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 49904,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 49904 typ relay raddr 210.94.172.67 rport 52714 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.588,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 24096,
+      "raw": "candidate:3143881118 1 udp 16785919 158.247.247.137 24096 typ relay raddr 210.94.172.67 rport 58083 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.589,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 23526,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 23526 typ relay raddr 210.94.172.67 rport 50791 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.59,
+      "dir": "local",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 46058,
+      "raw": "candidate:1070054344 1 udp 8191 158.247.247.137 46058 typ relay raddr 210.94.172.67 rport 52646 generation 1 ufrag O5Vr network-cost 999"
+    },
+    {
+      "t": 464.675,
+      "dir": "remote",
+      "type": "host",
+      "protocol": "udp",
+      "address": "17a859eb-411a-45d8-9327-86b2df4a5b4d.local",
+      "port": 58565,
+      "raw": "candidate:2428113806 1 udp 2113939711 17a859eb-411a-45d8-9327-86b2df4a5b4d.local 58565 typ host generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.676,
+      "dir": "remote",
+      "type": "host",
+      "protocol": "udp",
+      "address": "5121bc89-3f45-4b2d-aa0b-d3190a8dafc3.local",
+      "port": 57421,
+      "raw": "candidate:374008615 1 udp 2113937151 5121bc89-3f45-4b2d-aa0b-d3190a8dafc3.local 57421 typ host generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.749,
+      "dir": "remote",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "2001:e60:a30a:37e7:c5f5:5ae6:4a9f:4109",
+      "port": 58565,
+      "raw": "candidate:1783889821 1 udp 1677732095 2001:e60:a30a:37e7:c5f5:5ae6:4a9f:4109 58565 typ srflx raddr :: rport 0 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.769,
+      "dir": "remote",
+      "type": "srflx",
+      "protocol": "udp",
+      "address": "118.235.90.134",
+      "port": 57421,
+      "raw": "candidate:406913902 1 udp 1677729535 118.235.90.134 57421 typ srflx raddr 0.0.0.0 rport 0 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.839,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 59861,
+      "raw": "candidate:3682741872 1 udp 50340607 158.247.247.137 59861 typ relay raddr 118.235.90.134 rport 58565 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.843,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 42227,
+      "raw": "candidate:3682741872 1 udp 50340095 158.247.247.137 42227 typ relay raddr 118.235.90.134 rport 1040 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.854,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 52347,
+      "raw": "candidate:2773339368 1 udp 16785919 158.247.247.137 52347 typ relay raddr 118.235.90.134 rport 59036 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.87,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 34048,
+      "raw": "candidate:2773339368 1 udp 16785919 158.247.247.137 34048 typ relay raddr 118.235.90.134 rport 59038 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.925,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 36810,
+      "raw": "candidate:1190202892 1 udp 8191 158.247.247.137 36810 typ relay raddr 118.235.90.134 rport 59039 generation 1 ufrag xO3J network-cost 999"
+    },
+    {
+      "t": 464.927,
+      "dir": "remote",
+      "type": "relay",
+      "protocol": "udp",
+      "address": "158.247.247.137",
+      "port": 50138,
+      "raw": "candidate:1190202892 1 udp 8191 158.247.247.137 50138 typ relay raddr 118.235.90.134 rport 59037 generation 1 ufrag xO3J network-cost 999"
+    }
+  ],
+  "result": {
+    "입장 순서": "먼저 입장 (연결 제안을 보냄)",
+    "연결 시간 (상대 입장부터)": "406 ms",
+    "제안을 보내고 응답을 받기까지": "225 ms",
+    "첫 후보를 찾고 연결되기까지": "400 ms",
+    "경로": "TURN 서버 중계",
+    "내 쪽 주소": "host udp 숨김:54257",
+    "상대 쪽 주소": "relay udp 158.247.247.137:59861",
+    "왕복 지연 (RTT)": "43 ms",
+    "복구": "2회, 마지막 19.5초 (저절로 회복)"
+  },
+  "marks": {
+    "t0_join": 809,
+    "t1_peerJoined": 433325.2999997139,
+    "t2_offerSent": 433331,
+    "t4_firstLocalIce": 433331.90000009537,
+    "t3_answerReceived": 433555.90000009537,
+    "t5_connected": 433731.5,
+    "t6_controlOpen": 433737.09999990463
+  },
+  "selectedPair": {
+    "local": {
+      "type": "host",
+      "address": "",
+      "port": 54257,
+      "protocol": "udp"
+    },
+    "remote": {
+      "type": "relay",
+      "address": "158.247.247.137",
+      "port": 59861,
+      "protocol": "udp"
+    },
+    "rttMs": 43
+  },
+  "recoveries": [
+    {
+      "lostAt": "2026-11-30T01:32:22.228Z",
+      "why": "disconnected",
+      "recoveryMs": 3409,
+      "how": "ICE 재시작 1회"
+    },
+    {
+      "lostAt": "2026-11-30T01:33:17.463Z",
+      "why": "disconnected",
+      "recoveryMs": 19543,
+      "how": "저절로 회복"
+    }
+  ]
+}
