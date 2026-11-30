@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>홀펀칭</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  #diagram { height: 570px; }
+  .equip { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .nat   { fill: var(--paper); stroke: var(--steel); stroke-width: 2; }
+  .out   { fill: none; stroke: var(--ok); stroke-width: 5; }
+  .bad   { fill: none; stroke: var(--stop); stroke-width: 4; stroke-dasharray: 12 8; }
+  .row   { stroke: var(--rule); stroke-width: 2; }
+  .name { font-size: 30px; font-weight: 600; }
+  .lbl  { font-size: 26px; }
+  .lbs  { font-size: 24px; fill: var(--steel); }
+  .ok   { font-size: 28px; font-weight: 600; fill: var(--ok); }
+  .no   { font-size: 28px; font-weight: 600; fill: var(--stop); }
+</style>
+</head>
+<body>
+<div id="diagram">
+<svg width="1600" height="570" viewBox="0 0 1600 570">
+  <defs>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ok)"/></marker>
+    <marker id="a-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--stop)"/></marker>
+  </defs>
+
+  <!-- 되는 경우 -->
+  <text x="20" y="44" class="name">되는 경우: 양쪽이 서로에게 먼저 보낸다</text>
+  <text x="1580" y="44" class="ok" text-anchor="end">1주차 같은 Wi-Fi</text>
+  <rect x="20" y="96" width="110" height="64" class="equip"/><text x="75" y="138" class="lbl" text-anchor="middle">폰</text>
+  <rect x="170" y="86" width="230" height="84" class="nat"/><text x="285" y="138" class="lbl" text-anchor="middle">NAT A</text>
+  <rect x="1200" y="86" width="230" height="84" class="nat"/><text x="1315" y="138" class="lbl" text-anchor="middle">NAT B</text>
+  <rect x="1470" y="96" width="110" height="64" class="equip"/><text x="1525" y="138" class="lbl" text-anchor="middle">PC</text>
+  <path d="M130 128 H170 M1430 128 H1470" class="out"/>
+  <path d="M400 108 H1188" class="out" marker-end="url(#a-ok)"/>
+  <path d="M1200 150 H412" class="out" marker-end="url(#a-ok)"/>
+  <text x="800" y="96" class="lbl" text-anchor="middle">1 A가 B의 공인 주소로 보냄: NAT A가 B의 답장을 허용</text>
+  <text x="800" y="200" class="lbl" text-anchor="middle">2 B도 A로 보냄: 서로 열어 둔 길로 들어감</text>
+  <text x="20" y="244" class="lbs">공인 주소는 STUN으로 알아내고, 보내 보는 일은 ICE 연결성 검사가 한다</text>
+  <line x1="20" y1="272" x2="1580" y2="272" class="row"/>
+
+  <!-- 안 되는 경우 -->
+  <text x="20" y="320" class="name">안 되는 경우: 통신사 NAT와 학교 방화벽</text>
+  <text x="1580" y="320" class="no" text-anchor="end">T2-2, T2-2b 0/15</text>
+  <rect x="20" y="372" width="110" height="64" class="equip"/><text x="75" y="414" class="lbl" text-anchor="middle">폰</text>
+  <rect x="170" y="362" width="230" height="84" class="nat"/><text x="285" y="398" class="lbl" text-anchor="middle">KT NAT</text><text x="285" y="430" class="lbs" text-anchor="middle">상대마다 포트 바꿈</text>
+  <rect x="1200" y="362" width="230" height="84" class="nat"/><text x="1315" y="398" class="lbl" text-anchor="middle">학교 방화벽</text><text x="1315" y="430" class="lbs" text-anchor="middle">들어오는 UDP 막음</text>
+  <rect x="1470" y="372" width="110" height="64" class="equip"/><text x="1525" y="414" class="lbl" text-anchor="middle">PC</text>
+  <path d="M400 384 H1188" class="bad" marker-end="url(#a-no)"/>
+  <path d="M1200 426 H412" class="bad" marker-end="url(#a-no)"/>
+  <text x="800" y="372" class="lbl" text-anchor="middle">폰이 보낸 것: 학교 방화벽이 버림</text>
+  <text x="800" y="476" class="lbl" text-anchor="middle">PC가 보낸 것: STUN이 알려 준 포트로 갔지만 KT NAT가 버림</text>
+  <text x="20" y="540" class="lbs">이때는 양쪽이 모두 밖으로 보내기만 하면 되는 TURN 서버를 가운데 둔다. 설명용 그림(실측 아님)</text>
+</svg>
+</div>
+</body>
+</html>
