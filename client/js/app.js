@@ -160,8 +160,8 @@ export async function startApp({ role }) {
   });
 
   signaling.on('message', ({ direction, msg }) => ui.logSignal(direction, msg));
-  signaling.on('close', ({ code }) => {
-    ui.log('signaling', `서버 연결 끊김 (code ${code}). 이미 연결된 영상·데이터는 그대로 유지된다`);
+  signaling.on('close', ({ code, reason }) => {
+    ui.log('signaling', `서버 연결 끊김 (code ${code}${reason ? `, ${reason}` : ''}). 이미 연결된 영상·데이터는 그대로 유지된다`);
     ui.setStatus('warn', session?.pc.connectionState === 'connected' ? '연결됨 (서버와는 끊김, 다시 접속하는 중)' : '서버와 연결이 끊겼습니다. 다시 접속하는 중…');
   });
   signaling.on('reconnecting', ({ attempt, delay }) => ui.log('signaling', `서버 재접속 ${attempt}번째 시도 (${delay / 1000}초 뒤)`));
@@ -187,6 +187,8 @@ export async function startApp({ role }) {
       recovery.why = why;
       ui.log('state', `연결 끊김 감지 (${why}). 복구를 시작한다`);
     }
+    // 네트워크가 바뀌었으면 서버 연결도 죽었을 수 있다. 살아 있는지 바로 확인하고, 죽었으면 새로 붙는다 (T5 실기기 시험)
+    signaling.check('영상 연결 끊김');
     if (!s.isOfferer) {
       ui.setStatus(why === 'failed' ? 'error' : 'warn', '연결이 끊겼습니다. 상대 쪽에서 다시 연결하는 중…');
       return;
@@ -281,7 +283,7 @@ export async function startApp({ role }) {
   link.on('pong', ({ t }) => ui.log('data', `데이터 통로 왕복 ${(performance.now() - t).toFixed(1)} ms`));
   link.on('media', ({ slot, on }) => {
     ui.setRemoteOn(slot, on);
-    if (slot !== 'audio') ui.log('media', `상대가 ${SLOT_NAME[slot] ?? slot}을(를) ${on ? '켰다' : '껐다'}`);
+    if (slot !== 'audio') ui.log('media', `상대가 ${objectOf(SLOT_NAME[slot] ?? slot)} ${on ? '켰다' : '껐다'}`);
   });
   link.on('profile', ({ profile: p }) => role === 'field' && applyProfile(p));
   // ---- 대화, 작업 지시, 장비 상태, 포인터 (#17) ----
@@ -444,4 +446,11 @@ function dummyDevice() {
     errorCode: warn ? 'E-214' : null,
     temperature: Math.round((warn ? 82 : 64) + Math.random() * 6),
   };
+}
+
+// 받침에 따라 '을'/'를'을 붙인다 (카메라를, 화면 공유를)
+function objectOf(word) {
+  const code = word.charCodeAt(word.length - 1) - 0xac00;
+  if (code < 0 || code > 11171) return `${word}을(를)`;
+  return `${word}${code % 28 ? '을' : '를'}`;
 }

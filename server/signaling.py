@@ -16,6 +16,22 @@ RELAY_TYPES = {'offer', 'answer', 'ice'}
 MAX_PAYLOAD = 64 * 1024
 
 
+TYP_RE = re.compile(r' typ (\w+)')
+
+
+def candidate_kind(msg: dict) -> str:
+    """서버 기록에 후보 종류를 붙인다 (host/srflx/relay, 프로토콜). 연결 경로 진단용. 팀원(안아름) 서버에서 가져온 아이디어"""
+    if msg.get('type') != 'ice':
+        return ''
+    c = msg.get('candidate')
+    text = c.get('candidate', '') if isinstance(c, dict) else ''
+    m = TYP_RE.search(text or '')
+    if not m:
+        return ' (end)'
+    parts = text.split(' ')
+    return f' ({m.group(1)}/{parts[2].lower() if len(parts) > 2 else "-"})'
+
+
 class Peer:
     """WebSocket 하나 = 참가자 한 명"""
 
@@ -33,7 +49,7 @@ class Peer:
 
 
 class Signaling:
-    def __init__(self, log=lambda *a: None, heartbeat=30.0):
+    def __init__(self, log=lambda *a: None, heartbeat=10.0):
         self.log = log
         self.heartbeat = heartbeat
         self.rooms: dict[str, dict[str, Peer]] = {}
@@ -104,7 +120,7 @@ class Signaling:
                 out['restart'] = True
         for other in others:
             await self.send(other, out)
-        self.log(f'[{peer.room}] {msg["type"]} {peer.role} → {",".join(o.role for o in others)}')
+        self.log(f'[{peer.room}] {msg["type"]}{candidate_kind(msg)} {peer.role} → {",".join(o.role for o in others)}')
 
     async def leave(self, peer: Peer, reason: str):
         members = self.rooms.get(peer.room) if peer.room else None
@@ -132,11 +148,13 @@ class Signaling:
             await self.relay(peer, msg)
         elif kind == 'leave':
             await self.leave(peer, 'leave')
+        elif kind == 'ping':  # 클라이언트가 연결이 살아 있는지 확인한다 (#34). 기록하지 않는다
+            await self.send(peer, {'type': 'pong'})
         else:
             await self.error(peer, 'BAD_MESSAGE', f'알 수 없는 type: {kind}')
 
     async def handle(self, request: web.Request):
-        # heartbeat: 30초마다 ping, pong이 없으면 끊는다 (화면 꺼짐, 네트워크 전환 감지)
+        # heartbeat: 10초마다 ping, 5초 안에 pong이 없으면 끊는다 (화면 꺼짐, 네트워크 전환 감지). 30초에서 줄임 (팀원 서버 기준)
         ws = web.WebSocketResponse(heartbeat=self.heartbeat, max_msg_size=MAX_PAYLOAD)
         await ws.prepare(request)
         peer = Peer(ws)
@@ -160,7 +178,7 @@ class Signaling:
             await ws.close(code=1001, message=b'server shutdown')
 
 
-def attach_signaling(app: web.Application, log=lambda *a: None, heartbeat=30.0) -> Signaling:
+def attach_signaling(app: web.Application, log=lambda *a: None, heartbeat=10.0) -> Signaling:
     sig = Signaling(log, heartbeat)
     app.router.add_get('/ws', sig.handle)
     app.on_shutdown.append(sig.close_all)
